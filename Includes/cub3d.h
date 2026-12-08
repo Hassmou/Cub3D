@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:06:03 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 04:37:10 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/08 05:22:09 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,8 @@ t_data  *parsing(char **argv, t_data *data);
 size_t  lines_read(char *file_name);
 t_data  *node_init(t_data *data, char *file_name);
 
-
+// Fcts_exit_error
+void    exit_error(t_texts *texture, t_data *data);
+void    free_t_data(t_data *data);
+void    free_t_texture(t_texts *texture);
 #endif
