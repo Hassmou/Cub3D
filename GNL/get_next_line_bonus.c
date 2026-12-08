@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hrhalmi <hrhalmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/22 19:05:55 by hrhalmi           #+#    #+#             */
-/*   Updated: 2025/12/25 19:39:21 by hrhalmi          ###   ########.fr       */
+/*   Updated: 2026/12/08 06:06:19 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static char	*ft_clean_stash(char *stash)
 		return (NULL);
 	}
 	str++;
-	new_stash = ft_strdup(str);
+	new_stash = ft_strdup_gnl(str);
 	free(stash);
 	return (new_stash);
 }
@@ -41,12 +41,12 @@ static char	*ft_set_up_line(char *stash)
 	tmp = ft_strchr_new(stash, '\n');
 	if (tmp != NULL)
 	{
-		count = ft_strlen(tmp);
-		count_start = (ft_strlen(stash) - count) + 1;
+		count = ft_strlen_gnl(tmp);
+		count_start = (ft_strlen_gnl(stash) - count) + 1;
 	}
 	else
-		count_start = ft_strlen(stash);
-	old_stash = ft_substr(stash, 0, count_start);
+		count_start = ft_strlen_gnl(stash);
+	old_stash = ft_substr_gnl(stash, 0, count_start);
 	return (old_stash);
 }
 
@@ -59,14 +59,14 @@ static char	*ft_fill(char *stash, char *buff)
 	size_stash = 0;
 	if (stash)
 	{
-		size_stash = ft_strlen(stash);
+		size_stash = ft_strlen_gnl(stash);
 	}
 	new_stash = malloc(sizeof(char) * (BUFFER_SIZE + size_stash + 1));
 	if (!new_stash)
 	{
 		return (NULL);
 	}
-	ft_strjoin(stash, buff, new_stash);
+	ft_strjoin_gnl(stash, buff, new_stash);
 	if (stash)
 		free(stash);
 	return (new_stash);

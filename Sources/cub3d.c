@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   cub3d.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:18:29 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 04:57:10 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/08 06:12:48 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,7 @@ int main(int ac, char **av)
 	t_texts	*texture;
 	
 	if (ac != 2)
-	{
-		strerror(ERROR_ARGUMENTS);
-		return (1);
-	}
+		return (ft_putstr_fd(ERROR_ARGUMENTS, 2), 1);
     //Allouer memoire pour la structure
 	data = ft_calloc(1, sizeof(t_data));
 	if (!data)
