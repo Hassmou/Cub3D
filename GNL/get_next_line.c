@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/07 09:26:53 by hrhalmi           #+#    #+#             */
-/*   Updated: 2026/12/08 06:05:07 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 07:28:59 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,25 +118,25 @@ char	*get_next_line(int fd)
 	return (new_stash);
 }
 
-#include <fcntl.h>
-#include <stdio.h>
-#include <unistd.h>
+// #include <fcntl.h>
+// #include <stdio.h>
+// #include <unistd.h>
 
-int	main(void)
-{
-	int		fd;
-	char	*line;
+// int	main(void)
+// {
+// 	int		fd;
+// 	char	*line;
 
-	fd = open("file.txt", O_RDONLY);
-	fd = 0;
-	while (1)
-	{
-		line = get_next_line(fd);
-		if (line == NULL)
-			break ;
-		printf("%s", line);
-		free(line);
-	}
-	close(fd);
-	return (0);
-}
+// 	fd = open("file.txt", O_RDONLY);
+// 	fd = 0;
+// 	while (1)
+// 	{
+// 		line = get_next_line(fd);
+// 		if (line == NULL)
+// 			break ;
+// 		printf("%s", line);
+// 		free(line);
+// 	}
+// 	close(fd);
+// 	return (0);
+// }

@@ -1,6 +1,6 @@
 NAME = cub3d
 CC = cc
-C_FLAGS = -Wall -Wextra -Werror
+C_FLAGS = -g -Wall -Wextra -Werror
 
 LIBFT_DIR = Libft
 LIBFT = $(LIBFT_DIR)/libft.a

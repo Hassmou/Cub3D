@@ -6,18 +6,25 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:22:15 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 04:53:43 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 09:59:12 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # ifndef ERRORS_H
 # define ERRORS_H
 
-// Cub3D_error function messages
+// Cub3D_error function messages//
 # define ERROR_MALLOC "error: Malloc failed\n"
 # define ERROR_ARGUMENTS "error: bad arguments\n" 
 # define ERROR_NAME_FILE "error: file not end with .cub\n"
 # define ERROR_CANT_OPEN_FILE "error: cannot open file\n"
+
+//inside_.cub
 # define ERROR_FILE_EMPTY "error: file empty\n"
+# define ERROR_ELEMENT_DUPLICATE "error: duplicate elements in .cub\n"
+# define ERROR_ELEMENT_IN_FILE "error: no space between element and path\n"
+# define ERROR_NO_PATH "error: no path for element in file\n"
+# define ERROR_PATH_NAME "error: path name doesnt end with/or nothing before .xpm\n"
+
 
 #endif

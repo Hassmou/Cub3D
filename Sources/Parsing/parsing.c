@@ -6,25 +6,27 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:49:45 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 05:24:15 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 09:34:12 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <cub3d.h>
 
-t_data  *parsing(char **argv, t_data *data)
+t_data    *parsing(char **argv, t_data *data)
 {
     size_t  len;
     
     len = ft_strlen(argv[1]);
     if (len < 4 || ft_strncmp(&argv[1][len - 4], ".cub", 4))
     {
-        free(data);
+        exit_error( data);
         return (ft_putstr_fd(ERROR_NAME_FILE, 2), NULL);
     }
     data = node_init(data, argv[1]);
     if (!data)
-        return (exit_error(NULL, ));
+        return (exit_error(data), NULL);
+    
+    return (data);
 }
 
 size_t  lines_read(char *file_name)
@@ -82,11 +84,11 @@ t_data  *node_init(t_data *data, char *file_name)
 
     count_lines = lines_read(file_name);
     if (count_lines == 0)
-        return (exit_error(NULL, data), NULL);
+        return (exit_error(data), NULL);
     data->file_content = ft_calloc(count_lines + 1, sizeof(char *));
     if (!data->file_content)
-        return (ft_putstr_fd(ERROR_MALLOC, 2), exit_error(NULL, data), NULL);
-    if (file_share(data, file_name) == 1)
-        return (exit_error(NULL, data), NULL);
+        return (ft_putstr_fd(ERROR_MALLOC, 2), exit_error(data), NULL);
+    if (lines_share(data, file_name) == 1)
+        return (exit_error(data), NULL);
     return (data);
 }

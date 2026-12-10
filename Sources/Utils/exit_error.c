@@ -6,18 +6,18 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:12:05 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 05:20:31 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 08:22:44 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3d.h"
 
-void    exit_error(t_texts *texture, t_data *data)
+void    exit_error(t_data *data)
 {
     if (data)
         free_t_data(data);
-    if (texture)
-        free_t_texture(texture);
+    if (data->texture)
+        free_t_texture(data->texture);
 }
 
 void    free_t_data(t_data *data)
