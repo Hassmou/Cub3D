@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:49:45 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 09:34:12 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:27:08 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ t_data    *parsing(char **argv, t_data *data)
     size_t  len;
     
     len = ft_strlen(argv[1]);
-    if (len < 4 || ft_strncmp(&argv[1][len - 4], ".cub", 4))
+    if (len <= 4 || ft_strncmp(&argv[1][len - 4], ".cub", 4))
     {
         exit_error( data);
         return (ft_putstr_fd(ERROR_NAME_FILE, 2), NULL);
@@ -25,7 +25,8 @@ t_data    *parsing(char **argv, t_data *data)
     data = node_init(data, argv[1]);
     if (!data)
         return (exit_error(data), NULL);
-    
+    if (!parse_texture(data))
+        return (NULL);
     return (data);
 }
 

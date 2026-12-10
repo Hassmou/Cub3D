@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 05:12:05 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 08:22:44 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:19:11 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,10 +14,13 @@
 
 void    exit_error(t_data *data)
 {
+    
     if (data)
+    {
+        if (data->texture)
+            free_t_texture(data->texture);
         free_t_data(data);
-    if (data->texture)
-        free_t_texture(data->texture);
+    }
 }
 
 void    free_t_data(t_data *data)
@@ -49,10 +52,6 @@ void    free_t_data(t_data *data)
 
 void    free_t_texture(t_texts *texture)
 {
-    if (texture->floor)
-        free(texture->floor);
-    if (texture->sky)
-        free(texture->sky);
     if (texture->w_east)
         free(texture->w_east);
     if (texture->w_north)

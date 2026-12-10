@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:22:15 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 09:59:12 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:07:05 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@
 //inside_.cub
 # define ERROR_FILE_EMPTY "error: file empty\n"
 # define ERROR_ELEMENT_DUPLICATE "error: duplicate elements in .cub\n"
-# define ERROR_ELEMENT_IN_FILE "error: no space between element and path\n"
+# define ERROR_SPACING_ELEMENT_IN_FILE "error: no space between element and path\n"
 # define ERROR_NO_PATH "error: no path for element in file\n"
 # define ERROR_PATH_NAME "error: path name doesnt end with/or nothing before .xpm\n"
-
+# define ERROR_NBR_ELEMENT_IN_FILE "error: they are not all elements required\n"
 
 #endif

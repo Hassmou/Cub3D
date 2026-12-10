@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:18:29 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 07:51:23 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:29:21 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,14 @@ int main(int ac, char **av)
 	// t_texts	*texture;
 	
 	if (ac != 2)
-		return (ft_putstr_fd(ERROR_ARGUMENTS, 2), 1);
+		return (ft_putstr_fd(ERROR_ARGUMENTS, 2), 0);
     //Allouer memoire pour la structure
 	data = ft_calloc(1, sizeof(t_data));
 	if (!data)
 		return(ft_putstr_fd(ERROR_MALLOC, 2), 0);
+	data->texture = ft_calloc(1, sizeof(t_texts));
+	if (!data->texture)
+		return (exit_error(data), ft_putstr_fd(ERROR_MALLOC, 2), 0);
 	data = parsing(av, data);
 	if (data)
 	{
@@ -53,5 +56,6 @@ int main(int ac, char **av)
 	// 	return(ft_putstr_fd(ERROR_MALLOC, 1), 1);
 	
 	//comparer le nom du fichier en regardant que c'est bien .cun a la fin
-	
+	exit_error(data);
+	return (1);
 }

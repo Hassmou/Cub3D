@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:06:03 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/08 05:22:09 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/10 11:18:15 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,13 @@
 
 typedef struct	s_texture
 {
-    void*	floor;
-    void*	sky;
-	void*	w_west;
-	void*	w_east;
-	void*	w_north;
-	void*	w_south;
+	int		nbr_element;
+    int		floor[3];
+    int		sky[3];
+	char	*w_west;
+	char	*w_east;
+	char	*w_north;
+	char	*w_south;
 }				t_texts;
 
 typedef struct	s_data
@@ -42,13 +43,26 @@ typedef struct	s_data
 	t_texts	*texture;
 }				t_data;
 
-// Fcts_parsing
-t_data  *parsing(char **argv, t_data *data);
+/* FCTS_PARSING */
+
+//Fcts_principals_parse
+t_data	*parsing(char **argv, t_data *data);
 size_t  lines_read(char *file_name);
 t_data  *node_init(t_data *data, char *file_name);
 
-// Fcts_exit_error
-void    exit_error(t_texts *texture, t_data *data);
+//Parse_texture
+int parse_texture(t_data *data);
+
+
+/* FCTS_FOR_ELEMENTS */
+int    wich_elements_to_parse(t_data *data, char *line);
+int parse_elements(t_data *data, char *str, char **element);
+char *parse_if_space_or_newline(t_data *data, char *str);
+int check_after_path(t_data *data, char *str, int x);
+int    check_space_newline_null(char *str, int i);
+
+// FCTS_EXIT_ERROR
+void    exit_error(t_data *data);
 void    free_t_data(t_data *data);
 void    free_t_texture(t_texts *texture);
 #endif
