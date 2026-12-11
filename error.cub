@@ -1,0 +1,32 @@
+NO ./textures/north.xpm
+
+SO ./textures/south.xpm
+
+WE ./textures/west.xpm
+EA ./textures/inexistant.xpm
+
+
+F220,100,0
+F 256,100,0
+F -1,100,0
+F 220,100
+F 220,100,0,50
+F 220,,100
+F 220,100,0,
+F 220,abc,0
+F 999999999999,10,10
+F 220,100,0 extra
+F 220,100,0
+F 220,100,0
+C   
+
+    111011
+    100001,km
+1111100 01011
+000000N00S001
+1111100X01111
+
+    100001
+    111110
+
+EA ./textures/east.xpm

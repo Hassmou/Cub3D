@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:18:29 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/11 09:10:46 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/11 12:19:06 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,11 @@ static void	putstruct(t_data *data)
 			printf("texture: w_east %s\n", data->texture->w_east);
 			printf("texture: w_south %s\n", data->texture->w_south);
 			printf("texture: w_est %s\n", data->texture->w_west);
+			printf("texture: floor %d,%d,%d\n", data->texture->floor[0],
+				data->texture->floor[1], data->texture->floor[2]);
+			printf("texture: sky %d,%d,%d\n", data->texture->sky[0],
+				data->texture->sky[1], data->texture->sky[2]);
+			printf("texture: nbr_elements %d\n", data->texture->nbr_element);
 		}
 	}
 	else

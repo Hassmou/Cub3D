@@ -11,7 +11,7 @@ MLX_FLAGS = -L $(MLX_DIR) -lmlx -lXext -lX11 -lm -lz
 
 SRC_GNL = get_next_line.c get_next_line_utils.c
 
-SRC_PARSING = parsing.c check_car.c parse_elements_utils.c
+SRC_PARSING = parsing.c check_car.c parse_elements_utils.c sky_floor.c
 
 SRC_UTILS = exit_error.c
 
