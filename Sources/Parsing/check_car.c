@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 07:53:26 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 11:16:59 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/11 09:28:04 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,11 @@ int parse_texture(t_data *data)
         j = 0;
         while(data->file_content[i][j] == ' ')
             j++;
-        if (!wich_elements_to_parse(data, &data->file_content[i][j]))
-            return (0);
+        if (data->file_content[i][j] != '\n' && data->file_content[i][j] != '\0')
+        {
+            if (!wich_elements_to_parse(data, &data->file_content[i][j]))
+                return (0);
+        }
         i++;
     }
     if (data->texture->nbr_element != 4)
@@ -58,6 +61,8 @@ int    wich_elements_to_parse(t_data *data, char *line)
         if (!parse_elements(data, line, &data->texture->w_east))
             return (0);
     }
+    else
+        return (exit_error(data), ft_putstr_fd(ERROR_OTHERS_CARACTERES, 2), 0);
     return (1);
 }
 

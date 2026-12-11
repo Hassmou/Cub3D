@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:18:29 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/10 11:29:21 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/11 09:10:46 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,14 @@ static void	putstruct(t_data *data)
 				printf("line n.%d : %s", i, data->file_content[i]);
 				i++;
 			}
+			printf("\n");
+		}
+		if (data->texture)
+		{
+			printf("texture: w_north %s\n", data->texture->w_north);
+			printf("texture: w_east %s\n", data->texture->w_east);
+			printf("texture: w_south %s\n", data->texture->w_south);
+			printf("texture: w_est %s\n", data->texture->w_west);
 		}
 	}
 	else
