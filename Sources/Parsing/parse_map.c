@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 15:32:38 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/26 18:53:23 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/27 21:04:19 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ int	parse_map(t_data *data, size_t *i)
 	if (!alloc_data_map(data, &data->file_content[*i]))
 		return (0);
 	if (!ft_fill(data, i))
+		return (0);
+	if (!validate_map(data))
 		return (0);
 	return (1);
 }

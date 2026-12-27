@@ -3,12 +3,17 @@ SO ./textures/south.xpm
 WE ./textures/west.xpm
 EA ./textures/east.xpm
 
-saDDsaSDSS
-sadasdasdSA
+
 F 220,100,0
 C 225,30,0
 
-saSAsASAS
 
+    1
+1111011111
+1000000001
+1000000001
+1000N00001
+1111011111
+    1
 
 

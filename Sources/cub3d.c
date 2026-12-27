@@ -16,42 +16,47 @@ static void	putstruct(t_data *data)
 {
 	int	i;
 
-	i = 0;
-	if (data)
+	if (!data)
 	{
-		if (data->file_content)
-		{
-			while (data->file_content[i])
-			{
-				printf("line n.%d : %s", i, data->file_content[i]);
-				i++;
-			}
-			printf("\n");
-		}
-		if (data->maps)
-		{
-			while (data->maps[i])
-			{
-				printf("line n.%d : %s", i, data->maps[i]);
-				i++;
-			}
-			printf("\n");
-		}
-		if (data->texture)
-		{
-			printf("texture: w_north %s\n", data->texture->w_north);
-			printf("texture: w_east %s\n", data->texture->w_east);
-			printf("texture: w_south %s\n", data->texture->w_south);
-			printf("texture: w_est %s\n", data->texture->w_west);
-			printf("texture: floor %d,%d,%d\n", data->texture->floor[0],
-				data->texture->floor[1], data->texture->floor[2]);
-			printf("texture: sky %d,%d,%d\n", data->texture->sky[0],
-				data->texture->sky[1], data->texture->sky[2]);
-			printf("texture: nbr_elements %d\n", data->texture->nbr_element);
-		}
+		printf("No struct allowed\n");
+		return ;
 	}
-	else
-		printf("No struct allowed");
+	if (data->file_content)
+	{
+		printf("=== FILE_CONTENT ===\n");
+		i = 0;
+		while (data->file_content[i])
+		{
+			printf("line n.%d : %s", i, data->file_content[i]);
+			i++;
+		}
+		printf("\n");
+	}
+	if (data->maps)
+	{
+		printf("=== MAP ===\n");
+		i = 0;
+		while (data->maps[i])
+		{
+			printf("map[%d] : %s\n", i, data->maps[i]);
+			i++;
+		}
+		printf("\n");
+	}
+	if (data->texture)
+	{
+		printf("texture: w_north %s\n", data->texture->w_north);
+		printf("texture: w_east %s\n", data->texture->w_east);
+		printf("texture: w_south %s\n", data->texture->w_south);
+		printf("texture: w_west %s\n", data->texture->w_west);
+		printf("texture: floor %d,%d,%d\n", data->texture->floor[0],
+			data->texture->floor[1], data->texture->floor[2]);
+		printf("texture: sky %d,%d,%d\n", data->texture->sky[0],
+			data->texture->sky[1], data->texture->sky[2]);
+		printf("texture: nbr_elements %d\n", data->texture->nbr_element);
+		printf("player: pos(y=%d, x=%d) | v_dir(y=%d, x=%d)\n",
+			data->p_pos[0], data->p_pos[1], data->v_dir[0], data->v_dir[1]);
+	}
 }
 
 int	main(int ac, char **av)

@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:22:15 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/26 18:44:53 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/27 20:25:28 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,5 +34,8 @@
 
 # define ERROR_STRING_AFTER_MAP "Error\n string after map\n"
 # define ERROR_NO_MAP "Error\n there is no map\n"
+# define ERROR_MAP_VALID "Error\n map not valid\n"
+# define ERROR_MAP_CLOSE "Error\n map not close\n"
+# define ERROR_NBR_POS "Error\n no or several players in map\n"
 
 #endif

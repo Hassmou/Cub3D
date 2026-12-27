@@ -6,7 +6,7 @@
 /*   By: hassmou <hassmou@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 03:06:03 by hassmou           #+#    #+#             */
-/*   Updated: 2026/12/26 18:46:53 by hassmou          ###   ########.fr       */
+/*   Updated: 2026/12/27 20:52:20 by hassmou          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@
 typedef struct s_texture
 {
 	int		nbr_element;
+	int		nbr_pos;
 	int		floor[3];
 	int		sky[3];
 	int		has_sky;
@@ -39,6 +40,7 @@ typedef struct s_data
 	char	**file_content;
 	char	**maps;
 	int		p_pos[2];
+	int		v_dir[2];
 	void	*mlx_ptr;
 	void	*wind_ptr;
 	t_texts	*texture;
@@ -76,6 +78,12 @@ int			ft_fill(t_data *data, size_t *i);
 int			alloc_data_map(t_data *data, char **content);
 int			check_string_after_map(char **content);
 int			is_empty_line(char *str);
+
+// Valid_map.c
+int			validate_map(t_data *data);
+int			has_neighbor(t_data *data, size_t y, size_t x);
+int			is_direction(t_data *data, char car);
+int			is_valid_car(char car);
 
 // FCTS_EXIT_ERROR
 void		exit_error(t_data *data);
